@@ -1,6 +1,6 @@
 # ---- Mago-AI runtime dependencies (free & open-source) -------------------
-# Frontend
-streamlit>=1.40.0
+# Frontend (>=1.50 needed for width='stretch' on buttons)
+streamlit>=1.50.0
 
 # AI (official, actively-maintained Google Gen AI SDK)
 google-genai>=1.0.0

@@ -4,7 +4,7 @@ emoji: 🤰
 colorFrom: pink
 colorTo: green
 sdk: streamlit
-sdk_version: 1.40.0
+sdk_version: 1.50.0
 app_file: app.py
 pinned: true
 license: mit
