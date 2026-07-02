@@ -1,0 +1,28 @@
+# ---- secrets ----
+.env
+.streamlit/secrets.toml
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- model / cache ----
+.cache/
+*.bin
+models/
+
+# ---- os / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+data/
+*.db
+
+# ---- tooling ----
+.claude/
+scratchpad/

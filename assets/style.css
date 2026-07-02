@@ -1,0 +1,1031 @@
+/* ========================================================================= *
+ *  Mago-AI · medical theme
+ *  Palette: Soft Coral (#FF6B81) · Medical Blue/Teal (#1FB6A6) ·
+ *           White · Light Gray (#F5F7FA)
+ * ========================================================================= */
+
+:root {
+    /* ---- brand colours (identical in light & dark) ---- */
+    --coral: #FF6B81;
+    --coral-dark: #E55369;
+    --blue: #1FB6A6;
+    --blue-dark: #159384;
+    --success: #2BB673;
+    --warning: #F4A93C;
+    --danger: #E94F4F;
+
+    /* ---- shape & type ---- */
+    --radius: 18px;
+    --radius-sm: 12px;
+    --gradient: linear-gradient(135deg, #FF6B81 0%, #1FB6A6 100%);
+    --font: 'Segoe UI', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+
+    /* ---- LIGHT theme surfaces (default) ---- */
+    --coral-soft: #FFE3E8;
+    --blue-soft: #E2F6F3;
+    --white: #FFFFFF;          /* card / panel surface  */
+    --light-gray: #F5F7FA;     /* app background        */
+    --gray: #8A94A6;           /* muted text            */
+    --dark: #2D3142;           /* primary text          */
+    --border: rgba(45, 49, 66, 0.08);
+    --card-body: #4b5163;
+    --shadow: 0 6px 24px rgba(45, 49, 66, 0.08);
+    --shadow-hover: 0 10px 30px rgba(255, 107, 129, 0.18);
+    --bg-glow-1: rgba(255, 227, 232, 0.9);
+    --bg-glow-2: rgba(226, 246, 243, 0.9);
+}
+
+/* ---- DARK theme surfaces ---- */
+[data-theme="dark"] {
+    --coral-soft: #3a2a30;
+    --blue-soft: #1f3a37;
+    --white: #1E2330;          /* card / panel surface  */
+    --light-gray: #141822;     /* app background        */
+    --gray: #AEB6C6;           /* muted text (lightened for contrast) */
+    --dark: #F2F4F8;           /* primary text (now light) */
+    --border: rgba(255, 255, 255, 0.10);
+    --card-body: #C7CEDB;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.55);
+    --bg-glow-1: rgba(255, 107, 129, 0.10);
+    --bg-glow-2: rgba(31, 182, 166, 0.10);
+}
+
+/* ---- global ------------------------------------------------------------ */
+html, body, [class*="css"] {
+    font-family: var(--font);
+    color: var(--dark);
+}
+
+.stApp {
+    background:
+        radial-gradient(1200px 400px at 10% -5%, var(--bg-glow-1) 0%, transparent 55%),
+        radial-gradient(1000px 380px at 95% 0%, var(--bg-glow-2) 0%, transparent 50%),
+        var(--light-gray);
+}
+
+/* Make core Streamlit text follow the theme text colour. */
+.stApp, .stApp p, .stApp span, .stApp label, .stApp li,
+.stMarkdown, [data-testid="stWidgetLabel"] p {
+    color: var(--dark);
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+/* ---- Streamlit chrome ---------------------------------------------------
+ * Hide the hamburger menu and the default footer for a product feel, but
+ * KEEP the header transparent (not hidden) so the sidebar collapse/expand
+ * control stays clickable and no empty white strip is left behind.
+ * ----------------------------------------------------------------------- */
+#MainMenu { display: none; }
+footer { visibility: hidden; height: 0; }
+
+/* Make the top header bar see-through instead of a solid white block. */
+[data-testid="stHeader"] {
+    background: transparent;
+    box-shadow: none;
+}
+[data-testid="stToolbar"] { right: 0.5rem; }
+
+/* Ensure the "open sidebar" arrow is always visible and on top. */
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1000;
+}
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button {
+    background: var(--white);
+    border: 1px solid rgba(31, 182, 166, 0.3);
+    box-shadow: var(--shadow);
+    color: var(--coral-dark);
+}
+
+/* ---- sidebar ----------------------------------------------------------- */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFF 100%);
+    border-right: 1px solid rgba(31, 182, 166, 0.12);
+}
+
+.mago-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px 2px;
+}
+.mago-logo {
+    font-size: 2.4rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(255, 107, 129, 0.3));
+}
+.mago-logo-text { display: flex; flex-direction: column; }
+.mago-logo-bn {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.mago-logo-en {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--gray);
+    font-weight: 700;
+}
+.mago-sidebar-tagline {
+    font-size: 0.78rem;
+    color: var(--blue-dark);
+    margin: 4px 4px 14px;
+    font-style: italic;
+}
+.mago-nav-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray);
+    margin: 14px 4px 6px;
+    font-weight: 700;
+}
+.mago-sidebar-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(138, 148, 166, 0.3);
+    font-size: 0.7rem;
+    color: var(--gray);
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ---- buttons ----------------------------------------------------------- */
+.stButton > button {
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(31, 182, 166, 0.25);
+    background: var(--white);
+    color: var(--dark);
+    font-weight: 600;
+    transition: all 0.18s ease;
+    padding: 0.5rem 0.9rem;
+}
+.stButton > button:hover {
+    border-color: var(--coral);
+    color: var(--coral-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+.stButton > button[kind="primary"] {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    box-shadow: var(--shadow);
+}
+.stButton > button[kind="primary"]:hover {
+    color: var(--white);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* form submit buttons inherit the gradient when primary */
+.stForm [data-testid="stFormSubmitButton"] > button {
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+}
+
+/* ---- hero -------------------------------------------------------------- */
+.mago-hero {
+    background: var(--gradient);
+    border-radius: var(--radius);
+    padding: 2.4rem 2rem;
+    color: var(--white);
+    box-shadow: var(--shadow-hover);
+    margin-bottom: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease;
+}
+.mago-hero::after {
+    content: "🤰";
+    position: absolute;
+    right: 1.5rem;
+    bottom: -1rem;
+    font-size: 7rem;
+    opacity: 0.18;
+}
+.mago-hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.mago-hero-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+.mago-hero-sub {
+    font-size: 1.02rem;
+    max-width: 640px;
+    opacity: 0.95;
+    margin: 0;
+}
+
+/* ---- page header ------------------------------------------------------- */
+.mago-page-header { margin-bottom: 1.2rem; animation: fadeUp 0.4s ease; }
+.mago-page-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--dark);
+}
+.mago-page-title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--gradient);
+    margin-top: 8px;
+}
+.mago-page-sub { color: var(--gray); margin: 12px 0 0; font-size: 1rem; }
+
+/* ---- section title ----------------------------------------------------- */
+.mago-section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 1.2rem 0 0.7rem;
+}
+
+/* ---- cards ------------------------------------------------------------- */
+.mago-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(45, 49, 66, 0.05);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.4s ease;
+}
+.mago-card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.mago-card-icon { font-size: 1.2rem; }
+.mago-card-body { color: #4b5163; line-height: 1.7; font-size: 0.96rem; }
+
+/* ---- feature cards (home) --------------------------------------------- */
+.mago-feature-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.2rem 1rem 0.6rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(31, 182, 166, 0.1);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    min-height: 168px;
+}
+.mago-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+.mago-feature-icon {
+    font-size: 2.4rem;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 4px 6px rgba(255, 107, 129, 0.25));
+}
+.mago-feature-title { font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+.mago-feature-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+/* ---- wellness: recommendations / tip / motivation --------------------- */
+.mago-reco-card { border-left: 5px solid var(--coral); }
+.mago-reco-list { margin-top: 6px; }
+.mago-reco-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.96rem;
+    color: var(--card-body);
+}
+.mago-reco-item:last-child { border-bottom: none; }
+.mago-reco-icon {
+    font-size: 1.3rem;
+    width: 34px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.mago-tip-card {
+    border-left: 5px solid var(--coral);
+    background:
+        linear-gradient(135deg, rgba(255,107,129,0.06), rgba(255,255,255,0)) ,
+        var(--white);
+}
+.mago-tip-text {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--dark);
+    font-style: italic;
+}
+.mago-motivation-card {
+    border-left: 5px solid var(--blue);
+    background:
+        linear-gradient(135deg, rgba(31,182,166,0.07), rgba(255,255,255,0)) ,
+        var(--white);
+}
+.mago-motivation-text {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--dark);
+    font-weight: 500;
+}
+
+/* ---- risk "Why?" breakdown -------------------------------------------- */
+.mago-why-list { margin: 6px 0; }
+.mago-why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    color: var(--card-body);
+    line-height: 1.55;
+}
+.mago-why-check {
+    color: var(--success);
+    font-weight: 800;
+    flex-shrink: 0;
+}
+.mago-why-overall {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* ---- medical terms glossary ------------------------------------------- */
+.mago-term-card {
+    border-left: 5px solid var(--blue);
+    text-align: center;
+    padding: 1rem 1.2rem;
+}
+.mago-term-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.mago-term-icon { font-size: 1.3rem; }
+.mago-term-word { font-size: 1.1rem; font-weight: 800; color: var(--dark); }
+.mago-term-arrow { color: var(--coral); font-weight: 800; margin: 2px 0; }
+.mago-term-meaning { color: var(--card-body); line-height: 1.6; }
+
+/* ---- pregnancy progress visual ---------------------------------------- */
+.mago-progress-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.mago-progress-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.mago-progress-ring-inner {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+.mago-progress-week { font-size: 1.7rem; font-weight: 800; color: var(--dark); }
+.mago-progress-of { font-size: 0.75rem; color: var(--gray); }
+.mago-progress-meta { flex: 1; min-width: 200px; }
+.mago-progress-title { font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+.mago-progress-bar-track {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--light-gray);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+.mago-progress-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+.mago-progress-pct {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-weight: 600;
+}
+
+/* ---- health timeline --------------------------------------------------- */
+.mago-timeline-wrap { padding: 0.6rem 1rem; }
+.mago-tl-row {
+    display: grid;
+    grid-template-columns: 64px 34px 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    position: relative;
+}
+.mago-tl-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--coral-dark);
+    text-align: right;
+}
+.mago-tl-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px var(--border);
+    z-index: 1;
+}
+/* vertical connector line behind the dots */
+.mago-tl-row::before {
+    content: "";
+    position: absolute;
+    left: 79px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+.mago-tl-row:first-child::before { top: 50%; }
+.mago-tl-row:last-child::before { bottom: 50%; }
+.mago-tl-detail { font-size: 0.92rem; color: var(--card-body); }
+
+/* ---- AI health summary / referral report ------------------------------ */
+.mago-report-card {
+    border-top: 5px solid var(--coral);
+    background: var(--white);
+}
+.mago-report-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.mago-report-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+.mago-report-meta {
+    font-size: 0.84rem;
+    color: var(--gray);
+    margin-top: 4px;
+}
+.mago-report-date {
+    font-size: 0.78rem;
+    color: var(--gray);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- blood donor ------------------------------------------------------- */
+.mago-donor-card { border-left: 5px solid var(--danger); padding: 0.9rem 1.1rem; }
+.mago-donor-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.mago-donor-blood {
+    background: var(--danger);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.1rem;
+    min-width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.mago-donor-info { flex: 1; }
+.mago-donor-name { font-weight: 700; color: var(--dark); }
+.mago-donor-loc { font-size: 0.85rem; color: var(--gray); margin-top: 2px; }
+.mago-donor-call {
+    text-align: center;
+    background: var(--success);
+    color: #fff !important;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.mago-donor-call:hover { filter: brightness(1.05); }
+
+/* ---- reassurance strip ------------------------------------------------- */
+.mago-reassure {
+    background: var(--blue-soft);
+    border: 1px dashed rgba(31, 182, 166, 0.4);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.1rem;
+    text-align: center;
+    color: var(--blue-dark);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+/* ---- badges & lists ---------------------------------------------------- */
+.mago-badge {
+    display: inline-block;
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.mago-list { margin: 6px 0 0; padding-left: 1.1rem; }
+.mago-list li { margin-bottom: 6px; line-height: 1.6; color: #4b5163; }
+
+/* ---- risk -------------------------------------------------------------- */
+.mago-risk-banner {
+    border-radius: var(--radius-sm);
+    padding: 1.4rem 1.2rem;
+    display: flex;
+    align-items: center;
+    min-height: 120px;
+}
+.mago-risk-level { font-size: 1.8rem; font-weight: 800; }
+
+/* ---- emergency --------------------------------------------------------- */
+.mago-emergency {
+    background: #FDECEC;
+    border: 2px solid var(--danger);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
+    animation: pulseDanger 1.6s ease-in-out infinite;
+}
+.mago-emergency-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--danger);
+    margin-bottom: 8px;
+}
+.mago-emergency-call {
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--dark);
+}
+.mago-emergency-strip {
+    background: #FFF3F4;
+    border-left: 5px solid var(--coral);
+    font-weight: 600;
+}
+
+/* ---- referral ---------------------------------------------------------- */
+.mago-referral-card { border-left: 5px solid var(--blue); }
+.mago-referral-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(138, 148, 166, 0.25);
+}
+.mago-referral-row:last-child { border-bottom: none; }
+.mago-referral-label { font-weight: 700; color: var(--blue-dark); }
+.mago-referral-value { text-align: right; color: var(--dark); }
+.mago-referral-value a { color: var(--coral-dark); font-weight: 700; text-decoration: none; }
+
+/* ---- timeline ---------------------------------------------------------- */
+.mago-timeline-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.mago-week-pill {
+    background: var(--coral-soft);
+    color: var(--coral-dark);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+.mago-timeline-card { min-height: 120px; }
+
+/* ---- about page -------------------------------------------------------- */
+.mago-about-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--gradient);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.5rem;
+    color: #fff;
+    box-shadow: var(--shadow-hover);
+    margin-bottom: 1rem;
+}
+.mago-about-logo {
+    font-size: 2.6rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+.mago-about-name { font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.mago-about-tagline { font-size: 0.92rem; opacity: 0.95; margin-top: 2px; }
+
+.mago-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+.mago-offer-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    font-size: 0.92rem;
+    color: var(--dark);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mago-offer-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+.mago-offer-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+.mago-about-note {
+    background: var(--blue-soft);
+    border: 1px dashed rgba(31, 182, 166, 0.4);
+}
+.mago-about-closing {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 1rem;
+    margin-top: 6px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- chat -------------------------------------------------------------- */
+[data-testid="stChatMessage"] {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(45, 49, 66, 0.05);
+}
+
+/* ---- footer ------------------------------------------------------------ */
+.mago-footer-spacer { height: 30px; }
+.mago-footer {
+    border-top: 2px solid rgba(31, 182, 166, 0.15);
+    padding: 1.2rem 0.4rem 0.4rem;
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+.mago-footer-emergency { color: var(--danger); font-weight: 700; }
+/* Slim disclaimer used on chat pages (keeps clear of the docked input bar). */
+.mago-footer-mini {
+    text-align: center;
+    color: var(--gray);
+    font-size: 0.78rem;
+    margin: 10px 0 110px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+.mago-footer-disclaimer { max-width: 760px; margin: 6px auto; }
+.mago-footer-credit {
+    margin-top: 6px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---- inputs ------------------------------------------------------------ */
+.stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] {
+    border-radius: var(--radius-sm) !important;
+}
+[data-testid="stChatInput"] textarea { border-radius: var(--radius-sm); }
+
+/* ---- chat input docking -------------------------------------------------
+ * st.chat_input docks to a fixed bottom bar. Give it the themed background
+ * and add room below page content so the footer/disclaimer is never hidden
+ * behind (or overlapping) the input bar.
+ * ----------------------------------------------------------------------- */
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: var(--light-gray);
+}
+/* Push the disclaimer footer clear of the docked chat bar. */
+.mago-footer { margin-bottom: 90px; }
+
+/* ---- animations -------------------------------------------------------- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseDanger {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(233, 79, 79, 0.35); }
+    50%      { box-shadow: 0 0 0 10px rgba(233, 79, 79, 0); }
+}
+
+/* ---- logo images ------------------------------------------------------- */
+.mago-logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(255, 107, 129, 0.28);
+}
+.mago-hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+}
+.mago-hero-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    flex-shrink: 0;
+}
+.mago-hero-copy { flex: 1; }
+/* When the hero shows a real logo, drop the faint emoji watermark. */
+.mago-hero:has(.mago-hero-logo)::after { content: none; }
+
+/* ---- glassmorphism card ------------------------------------------------ */
+.mago-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ---- sidebar account box ---------------------------------------------- */
+.mago-account-box {
+    background: var(--blue-soft);
+    border: 1px solid rgba(31, 182, 166, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin: 4px 0 10px;
+    font-size: 0.9rem;
+    color: var(--dark);
+}
+.mago-account-code {
+    font-size: 0.74rem;
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+/* ---- admin live activity feed ----------------------------------------- */
+.mago-activity {
+    background: var(--white);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 6px;
+    font-size: 0.88rem;
+    box-shadow: 0 2px 8px rgba(45, 49, 66, 0.05);
+}
+.mago-activity-time {
+    color: var(--gray);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    margin-right: 6px;
+}
+
+/* ---- metric cards (admin KPIs) ---------------------------------------- */
+[data-testid="stMetric"] {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(31, 182, 166, 0.12);
+}
+[data-testid="stMetricValue"] { color: var(--coral-dark); font-weight: 800; }
+
+/* ---- tabs -------------------------------------------------------------- */
+.stTabs [data-baseweb="tab-list"] { gap: 6px; }
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px 10px 0 0;
+    font-weight: 700;
+}
+
+/* ---- dataframes -------------------------------------------------------- */
+[data-testid="stDataFrame"] {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* =======================================================================
+ *  RESPONSIVE  —  mobile + tablet + desktop
+ * ===================================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .block-container { max-width: 100%; }
+    .mago-hero-logo { width: 92px; height: 92px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .block-container { padding: 1rem 0.8rem 2rem; }
+
+    .mago-hero { padding: 1.4rem 1.1rem; }
+    .mago-hero-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+    .mago-hero-logo { width: 64px; height: 64px; border-radius: 14px; }
+    .mago-hero-copy { width: 100%; }
+    .mago-hero-title { font-size: 1.4rem; }
+    .mago-hero-sub { font-size: 0.92rem; }
+    /* Hide the faint emoji watermark on mobile so it doesn't overlap text. */
+    .mago-hero::after { display: none; }
+    .mago-logo-img { width: 44px; height: 44px; }
+
+    .mago-page-title { font-size: 1.4rem; }
+    .mago-section-title { font-size: 1.05rem; }
+
+    .mago-card { padding: 1rem; }
+    .mago-feature-card { min-height: auto; }
+
+    .mago-referral-row { flex-direction: column; gap: 2px; }
+    .mago-referral-value { text-align: left; }
+
+    .mago-risk-banner { min-height: 90px; }
+    .mago-risk-level { font-size: 1.4rem; }
+
+    /* Stack any 2-up columns on small screens. */
+    [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    [data-testid="column"] { min-width: 100% !important; }
+
+    .mago-footer-disclaimer { font-size: 0.8rem; }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+    .mago-hero-title { font-size: 1.2rem; }
+    .mago-hero-logo { width: 56px; height: 56px; }
+    .mago-logo-bn { font-size: 1.3rem; }
+    [data-testid="stMetricValue"] { font-size: 1.3rem; }
+}
+
+/* =======================================================================
+ *  DARK THEME — widget overrides for readability
+ *  (Brand gradients stay; surfaces + text flip to dark-friendly values.)
+ * ===================================================================== */
+[data-theme="dark"] .stApp { color: var(--dark); }
+
+/* Sidebar surface */
+[data-theme="dark"] [data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #1B2030 0%, #161A24 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Generic text elements */
+[data-theme="dark"] .stApp p,
+[data-theme="dark"] .stApp span,
+[data-theme="dark"] .stApp li,
+[data-theme="dark"] .stApp label,
+[data-theme="dark"] .stMarkdown,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] [data-testid="stWidgetLabel"] p {
+    color: var(--dark);
+}
+
+/* Secondary buttons */
+[data-theme="dark"] .stButton > button {
+    background: #232838;
+    color: var(--dark);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .stButton > button:hover {
+    border-color: var(--coral);
+    color: #FFD7DD;
+}
+
+/* Inputs, selects, textareas, chat input */
+[data-theme="dark"] .stTextInput input,
+[data-theme="dark"] .stNumberInput input,
+[data-theme="dark"] .stTextArea textarea,
+[data-theme="dark"] [data-testid="stChatInput"] textarea,
+[data-theme="dark"] .stSelectbox div[data-baseweb="select"] > div,
+[data-theme="dark"] .stDateInput input {
+    background: #232838 !important;
+    color: var(--dark) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder { color: #7e879b !important; }
+
+/* Dropdown popover list */
+[data-theme="dark"] [data-baseweb="popover"] li,
+[data-theme="dark"] [data-baseweb="menu"] {
+    background: #232838 !important;
+    color: var(--dark) !important;
+}
+
+/* Expanders */
+[data-theme="dark"] [data-testid="stExpander"] {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+[data-theme="dark"] [data-testid="stExpander"] summary,
+[data-theme="dark"] [data-testid="stExpander"] summary * { color: var(--dark) !important; }
+
+/* Tabs */
+[data-theme="dark"] .stTabs [data-baseweb="tab"] { color: var(--gray); }
+[data-theme="dark"] .stTabs [aria-selected="true"] { color: var(--coral) !important; }
+
+/* Chat messages + metrics + dataframe inherit --white surface already */
+[data-theme="dark"] [data-testid="stChatMessage"] {
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+[data-theme="dark"] [data-testid="stMetric"] {
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+[data-theme="dark"] [data-testid="stMetricValue"] { color: #FF93A2; }
+[data-theme="dark"] [data-testid="stMetricLabel"] * { color: var(--gray) !important; }
+
+/* Alerts/info/success/warning boxes — keep tints but lighten text */
+[data-theme="dark"] [data-testid="stAlert"] { color: #10131c; }
+
+/* Tables / dataframe */
+[data-theme="dark"] [data-testid="stDataFrame"] { background: var(--white); }
+
+/* Code blocks (email preview) */
+[data-theme="dark"] .stApp code,
+[data-theme="dark"] .stApp pre {
+    background: #232838 !important;
+    color: #E6E9F0 !important;
+}
+
+/* Cards already use var(--white)/var(--border); ensure body text adapts */
+[data-theme="dark"] .mago-card-body,
+[data-theme="dark"] .mago-list li { color: var(--card-body); }
+[data-theme="dark"] .mago-card { border: 1px solid var(--border); }
+[data-theme="dark"] .mago-glass {
+    background: rgba(30, 35, 48, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .mago-activity { background: var(--white); }
+[data-theme="dark"] .mago-account-box { color: var(--dark); }
+[data-theme="dark"] .mago-feature-card,
+[data-theme="dark"] .mago-feature-title { color: var(--dark); }
+[data-theme="dark"] .mago-feature-card { background: var(--white); }
+
+/* Header expand/collapse button in dark */
+[data-theme="dark"] [data-testid="stExpandSidebarButton"] button,
+[data-theme="dark"] [data-testid="stSidebarCollapseButton"] button { color: #FFD7DD; }

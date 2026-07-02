@@ -1,0 +1,17 @@
+# Streamlit configuration for Mago-AI
+# Theme matches the medical palette (coral + teal-blue).
+
+[theme]
+primaryColor = "#FF6B81"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FA"
+textColor = "#2D3142"
+font = "sans serif"
+
+[server]
+headless = true
+enableXsrfProtection = true
+maxUploadSize = 25
+
+[browser]
+gatherUsageStats = false

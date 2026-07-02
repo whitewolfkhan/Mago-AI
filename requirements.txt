@@ -1,0 +1,28 @@
+# ---- Mago-AI runtime dependencies (free & open-source) -------------------
+# Frontend
+streamlit>=1.40.0
+
+# AI (official, actively-maintained Google Gen AI SDK)
+google-genai>=1.0.0
+
+# Speech-to-Text (open-source Whisper)
+faster-whisper>=1.0.0
+
+# Text-to-Speech (Bengali support)
+gTTS>=2.5.0
+
+# Microphone recording component for Streamlit
+streamlit-mic-recorder>=0.0.8
+
+# Charts
+plotly>=5.22.0
+
+# Data
+pandas>=2.2.0
+numpy>=1.26.0
+
+# Database (patient records) — PostgreSQL via Supabase
+supabase>=2.5.0
+
+# Config / env
+python-dotenv>=1.0.0
