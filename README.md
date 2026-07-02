@@ -8,7 +8,7 @@ sdk_version: 1.40.0
 app_file: app.py
 pinned: true
 license: mit
-short_description: Bilingual AI maternal & newborn care companion for Bangladesh
+short_description: Bilingual AI maternal & newborn care for Bangladesh
 ---
 
 # 🤰 Mago-AI · মাগো-AI
